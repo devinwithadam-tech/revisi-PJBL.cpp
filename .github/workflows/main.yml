@@ -1,0 +1,80 @@
+
+program:
+  nama: "Pemesanan Makanan dan Minuman"
+
+  menu:
+    makanan:
+      - nama: "Soto"
+        harga: 15000
+        jumlah: 0
+      - nama: "Bakso"
+        harga: 10000
+        jumlah: 0
+      - nama: "Pempek"
+        harga: 8000
+        jumlah: 0
+
+    minuman:
+      - nama: "Es Teh"
+        harga: 3500
+        jumlah: 0
+      - nama: "Es Jeruk"
+        harga: 5000
+        jumlah: 0
+      - nama: "Vanilla Latte"
+        harga: 10000
+        jumlah: 0
+
+  pembeli:
+    nama: ""
+    tanggal:
+      otomatis: true
+      format: "Hari, Tanggal Bulan Tahun"
+
+  variabel:
+    total: 0
+    diskon: 0
+    bayar: 0
+    pilihan: 0
+    jumlah: 0
+    tambah: ""
+
+  aturan:
+    diskon:
+      syarat: "total > 100000"
+      persentase: 10
+      rumus: "total * 10 / 100"
+
+    pembayaran:
+      rumus: "total - diskon"
+
+    tambahan_pesanan:
+      aktif_jika: "total <= 100000"
+      kategori:
+        - makanan
+        - minuman
+
+  proses:
+    - input_nama_pembeli
+    - tampilkan_tanggal_otomatis
+    - tampilkan_menu_makanan
+    - input_jumlah_makanan
+    - tampilkan_menu_minuman
+    - input_jumlah_minuman
+    - hitung_total_awal
+    - tawarkan_tambahan_pesanan
+    - hitung_diskon
+    - hitung_total_pembayaran
+    - tampilkan_struk
+
+  struk:
+    tampilkan:
+      - nama_pembeli
+      - tanggal
+      - rincian_makanan
+      - rincian_minuman
+      - total_harga
+      - diskon
+      - total_pembayaran
+
+  pesan_akhir: "TERIMA KASIH TELAH MEMESAN!"
